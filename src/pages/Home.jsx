@@ -95,7 +95,7 @@ function Projects() {
     <section id="projects" className="block" aria-labelledby="projects-h">
       <div className="block-head">
         <h2 id="projects-h">Projects</h2>
-        <p className="block-hint">Hackathon builds, a nonprofit and side projects. Click a card for diagrams and details.</p>
+        <p className="block-hint">Hackathon builds and a nonprofit. Click a card for details.</p>
       </div>
       <div className="grid grid-featured">
         {projects
