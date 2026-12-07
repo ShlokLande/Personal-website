@@ -166,3 +166,22 @@
   font-size: 14.5px;
   color: var(--muted);
 }
+
+/* ---------- 404 ---------- */
+.nf {
+  margin-top: 64px;
+  max-width: 720px;
+}
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nf-link {
+  color: var(--fern);
+  font-weight: 600;
+}

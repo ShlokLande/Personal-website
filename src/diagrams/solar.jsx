@@ -138,7 +138,7 @@ export function Watchdogs() {
       <T x={170} y={102} anchor="middle" size={13} color={C.ink}>firmware refreshes the watchdog</T>
       <WatchdogHang id={id} />
       <T x={620} y={102} anchor="middle" size={13} color={C.ink}>refreshes resume</T>
-      <T x={30} y={186} size={13}>Set up on 5 boards, so any one of them recovers without someone reaching for the power switch.</T>
+      <T x={30} y={186} size={13}>Set up on 4 boards (STR, TEL, DRD, MDI), so any one recovers without someone reaching for the power switch.</T>
     </Diagram>
   )
 }

@@ -10,7 +10,7 @@
   --paper-edge: #e9e0cb;
   --ink: #23261f;
   --ink-soft: #4f4c43;
-  --muted: #6f6a5d;
+  --muted: #625d51;
   --fern: #2f6b4f; /* links, buttons */
   --fern-deep: #22513b;
   --tape: #cfe0b8;
@@ -104,6 +104,13 @@ code,
   border-radius: 4px;
 }
 
+/* On paper the yellow outline nearly vanishes, so paper uses fern instead. */
+.sheet :focus-visible,
+.card :focus-visible,
+.bm-panel :focus-visible {
+  outline-color: var(--fern);
+}
+
 ::selection {
   background: var(--highlight);
   color: var(--ink);
@@ -131,4 +138,14 @@ code,
     transition-duration: 0.001ms !important;
     animation-duration: 0.001ms !important;
   }
+}
+
+/* A marker-pen swipe for the one phrase on a card that matters most. */
+mark {
+  background: linear-gradient(100deg, transparent 0.2em, var(--highlight) 0.25em, var(--highlight) calc(100% - 0.2em), transparent 100%);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }

@@ -1,0 +1,280 @@
+/* ---------------------------------------------------------------
+   Drawn PCBs (src/boards). Two looks of the same geometry:
+   .look-render  filled parts, like the 3D view
+   .look-layout  red pour, yellow silkscreen outlines, teal pads, like Altium's 2D view
+---------------------------------------------------------------- */
+.pcb {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--code, 'JetBrains Mono', ui-monospace, monospace);
+
+  --pcb-pad: #d9b45a;
+  --pcb-pad-hi: #f0d488;
+  --pcb-body: #1b1d20;
+  --pcb-silk: #f3f1e7;
+  --pcb-conn: #eeede6;
+  --pcb-conn-edge: #b9b6aa;
+  --pcb-conn2: #b7c6cc;
+  --pcb-conn2-edge: #8299a2;
+}
+
+.pcb .only-layout {
+  display: none;
+}
+
+/* ---- Render look (default) ---- */
+.pcb .m-mask,
+.pcb .m-mask-fill {
+  fill: var(--mask);
+}
+.pcb .m-edge {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 3;
+}
+.pcb .m-ann {
+  fill: var(--pcb-pad);
+}
+.pcb .m-hole {
+  fill: #10251d;
+}
+.pcb .m-trace {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pcb .m-pad {
+  fill: var(--pcb-pad);
+}
+.pcb .m-drill {
+  fill: #b48f3c;
+}
+.pcb .m-pin {
+  fill: var(--pcb-pad-hi);
+}
+.pcb .m-leg {
+  fill: var(--pcb-pad);
+  stroke: #a8853a;
+  stroke-width: 1;
+}
+.pcb .m-body {
+  fill: var(--pcb-body);
+}
+.pcb .m-hdr {
+  fill: #16181a;
+}
+.pcb .m-band {
+  fill: #9aa0a6;
+}
+.pcb .m-mark {
+  fill: #c9ccd0;
+}
+.pcb .m-chip {
+  fill: var(--pcb-body);
+}
+.pcb .m-chip-top {
+  fill: #25282c;
+}
+.pcb .m-dot {
+  fill: #3d4147;
+}
+.pcb .m-well {
+  fill: #0a0b0c;
+}
+.pcb .m-key {
+  fill: #0a0b0c;
+}
+.pcb .m-conn {
+  fill: var(--pcb-conn);
+  stroke: var(--pcb-conn-edge);
+  stroke-width: 2;
+}
+.pcb .m-conn2 {
+  fill: var(--pcb-conn2);
+  stroke: var(--pcb-conn2-edge);
+  stroke-width: 2;
+}
+.pcb .m-gloss {
+  fill: rgba(255, 255, 255, 0.45);
+}
+.pcb .m-cavity {
+  fill: rgba(40, 52, 58, 0.22);
+}
+.pcb .m-plunger {
+  fill: #d7d7d2;
+  stroke: #9e9e98;
+  stroke-width: 2;
+}
+.pcb .m-res {
+  fill: #1e2023;
+}
+.pcb .m-cap {
+  fill: #c8ad84;
+}
+.pcb .m-led {
+  fill: #f4f2e8;
+}
+.pcb .m-silk {
+  fill: var(--pcb-silk);
+  font-weight: 500;
+}
+.pcb .m-sline {
+  fill: none;
+  stroke: var(--pcb-silk);
+  stroke-opacity: 0.85;
+  stroke-width: 2;
+}
+.pcb .m-sstroke {
+  stroke: var(--pcb-silk);
+}
+.pcb .m-sfill {
+  fill: var(--pcb-silk);
+}
+.pcb .m-tag {
+  fill: none;
+  stroke: var(--pcb-silk);
+  stroke-width: 1.6;
+}
+.pcb .m-bk {
+  fill: var(--bk);
+}
+.pcb .m-bk-hl {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2;
+}
+.pcb .m-bk-shadow {
+  fill: rgba(0, 0, 0, 0.35);
+}
+.pcb .m-glass {
+  fill: #f4f5f2;
+}
+.pcb .m-seg-off {
+  fill: #3a1414;
+}
+.pcb .m-seg {
+  fill: #ff4a3d;
+}
+.pcb .m-lcd {
+  fill: #6a3fc0;
+}
+.pcb .m-blue {
+  fill: #1c3fd0;
+}
+.pcb .m-purple {
+  fill: #8a2bd6;
+}
+.pcb .m-cable {
+  fill: #f1f1ec;
+  stroke: #b9b9b2;
+  stroke-width: 2;
+}
+.pcb .m-cable-dark {
+  fill: #1a1b1d;
+  stroke: #000;
+  stroke-width: 2;
+}
+.pcb .m-ghost {
+  fill: rgba(129, 92, 214, 0.1);
+  stroke: var(--pcb-silk);
+  stroke-opacity: 0.7;
+  stroke-width: 3;
+  stroke-dasharray: 14 10;
+}
+.pcb .m-ghost-glass {
+  fill: rgba(129, 92, 214, 0.16);
+}
+.pcb .m-face {
+  stroke: var(--mask);
+}
+
+/* ---- Layout look ---- */
+.pcb.look-layout .only-render {
+  display: none;
+}
+.pcb.look-layout .only-layout {
+  display: inline;
+}
+.pcb.look-layout {
+  --pcb-silk: #f2e33a;
+}
+.pcb.look-layout .m-mask,
+.pcb.look-layout .m-mask-fill {
+  fill: #e8261c;
+}
+.pcb.look-layout .m-edge {
+  stroke: #2a0907;
+  stroke-width: 4;
+}
+.pcb.look-layout .m-ann {
+  fill: #c9c9c6;
+}
+.pcb.look-layout .m-hole,
+.pcb.look-layout .m-pad {
+  fill: #0f8f8a;
+}
+.pcb.look-layout .m-drill {
+  fill: #c9c9c6;
+}
+.pcb.look-layout .m-trace {
+  stroke: #9b3fd8;
+  stroke-opacity: 0.75;
+}
+.pcb.look-layout :is(.m-body, .m-hdr, .m-chip, .m-conn, .m-conn2, .m-bk, .m-plunger, .m-cable, .m-cable-dark, .m-glass, .m-lcd, .m-blue) {
+  fill: none;
+  stroke: #f2e33a;
+  stroke-width: 3;
+}
+.pcb.look-layout .m-dot {
+  fill: #f2e33a;
+}
+.pcb.look-layout .m-tag {
+  fill: #f2e33a;
+  stroke: none;
+}
+.pcb.look-layout .m-tag-text {
+  fill: #e8261c;
+  font-weight: 700;
+}
+.pcb.look-layout .m-sline {
+  stroke-opacity: 1;
+}
+.pcb.look-layout .m-ghost {
+  fill: none;
+  stroke: #f2e33a;
+}
+.pcb.look-layout .m-ghost-glass {
+  fill: none;
+}
+.pcb.look-layout .m-face {
+  stroke: #e8261c;
+}
+
+/* ---- Highlights ----
+   Active parts get the outline filter from Part (#<uid>-on). Everything else on the board is darkened with an SVG
+   colour-matrix filter (#<uid>-dim, set as --pcb-dim on the root) instead of opacity, so parts that hang off the board
+   edge stay solid. The bare board is darkened by a veil over the mask. */
+.pcb .m-veil {
+  fill: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.pcb.has-active .m-veil {
+  opacity: 0.38;
+}
+.pcb.has-active .pcb-content > :not(.is-on) {
+  filter: var(--pcb-dim);
+}
+.pcb.look-render .is-on .m-ghost-glass {
+  fill: rgba(129, 92, 214, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcb .m-veil {
+    transition: none;
+  }
+}

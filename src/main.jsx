@@ -1,15 +1,22 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import ReactDOM from 'react-dom/client'
 import './styles/base.css'
-import Home from './pages/Home.jsx'
-import SolarPage from './pages/SolarPage.jsx'
-import ProjectPage from './pages/ProjectPage.jsx'
 
-const { page, slug } = document.body.dataset
-const Page = page === 'solar' ? SolarPage : page === 'project' ? () => <ProjectPage slug={slug} /> : Home
+// Each page loads only its own code, so the home page doesn't download the Solar board map.
+const pages = {
+  home: lazy(() => import('./pages/Home.jsx')),
+  solar: lazy(() => import('./pages/SolarPage.jsx')),
+  project: lazy(() => import('./pages/ProjectPage.jsx')),
+  notfound: lazy(() => import('./pages/NotFound.jsx')),
+}
+
+const { page = 'home', slug } = document.body.dataset
+const Page = pages[page] ?? pages.home
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Page />
+    <Suspense fallback={null}>
+      <Page slug={slug} />
+    </Suspense>
   </React.StrictMode>,
 )

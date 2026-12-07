@@ -9,7 +9,7 @@ Until then the box stays, so nothing breaks.
 | `solar/car.jpg` | Home page Solar card | A photo of the car |
 | `solar/team.jpg` | UBC Solar page, "The team" section | A photo of the whole team |
 | `solar/grafana.png` | UBC Solar page, dashboards section | One of the Grafana dashboards |
-| `projects/match-a/home.png` | match-a card and page | Screenshot of match-a-seven.vercel.app |
+| `projects/match-a/home.jpg` | match-a card and page | Screenshot of match-a-seven.vercel.app |
 
 Any size works and nothing gets cropped on the project cards, but screenshots close to 16:9 (a wide browser
 window) fill the card best.

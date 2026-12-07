@@ -4,11 +4,15 @@ import { MatchaArch } from '../../diagrams/index.js'
 export const meta = {
   slug: 'match-a',
   title: 'match-a',
-  kicker: 'youCode 2026, 2nd place',
+  kicker: (
+    <>
+      youCode 2026, <mark>2nd place</mark>
+    </>
+  ),
   summary: 'Volunteer matching for BC nonprofits, built in under 24 hours, with live dashboards and a churn model.',
   tags: ['Next.js', 'Supabase', 'Python'],
   live: { href: 'https://match-a-seven.vercel.app', label: 'Live site' },
-  image: { src: 'projects/match-a/home.png', alt: 'match-a home page' },
+  image: { src: 'projects/match-a/home.jpg', alt: 'match-a home page' },
 }
 
 export const page = {
@@ -33,7 +37,7 @@ export const page = {
       label: 'Overview',
       body: (
         <>
-          <Screenshot n={1} path="projects/match-a/home.png" alt="match-a home page" url="match-a-seven.vercel.app"
+          <Screenshot n={1} path="projects/match-a/home.jpg" alt="match-a home page" url="match-a-seven.vercel.app"
             caption="The landing page. Volunteers and coordinators each pick their side and sign up." />
           <p>
             match-a connects people who want to volunteer with the BC nonprofits that need them. Volunteers are matched to

@@ -105,33 +105,3 @@ export function CodeUnityLoop() {
     </Diagram>
   )
 }
-
-/* DermAI: one photo in, a routine out. */
-export function DermaiFlow() {
-  return (
-    <Diagram w={760} h={150} label="DermAI flow: a selfie goes to the Gemini API with a prompt that asks for structured output, which comes back as skin concerns and a routine that the app turns into product recommendations.">
-      <Box x={14} y={40} w={150} h={64} title="Selfie" sub="no sign-up" />
-      <Arrow d="M164 72 H204" />
-      <Box x={206} y={40} w={170} h={64} title="Gemini API" sub="prompt asks for structure" tone="leaf" />
-      <Arrow d="M376 72 H416" />
-      <Box x={418} y={40} w={150} h={64} title="Structured result" sub="concerns + routine" tone="hi" />
-      <Arrow d="M568 72 H604" />
-      <Box x={606} y={40} w={140} h={64} title="Recommendations" />
-    </Diagram>
-  )
-}
-
-/* LearnLoop: availability in, sessions out. */
-export function LearnloopFlow() {
-  return (
-    <Diagram w={760} h={150} label="LearnLoop flow: students add their availability, Node.js scheduling logic finds a time, a study session is created, and the rest of the session workflow is handled automatically.">
-      <Box x={14} y={40} w={160} h={64} title="Availability" sub="from each student" />
-      <Arrow d="M174 72 H210" />
-      <Box x={212} y={40} w={170} h={64} title="Scheduling logic" sub="Node.js" tone="leaf" />
-      <Arrow d="M382 72 H418" />
-      <Box x={420} y={40} w={150} h={64} title="Study session" tone="hi" />
-      <Arrow d="M570 72 H606" />
-      <Box x={608} y={40} w={138} h={64} title="Workflow" sub="handled automatically" />
-    </Diagram>
-  )
-}

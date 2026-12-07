@@ -1,0 +1,720 @@
+/* ---------------------------------------------------------------
+   UBC Solar: the board map on the mat, the zoom, and the board panel.
+---------------------------------------------------------------- */
+
+/* ---------- page pieces around the map ---------- */
+.sol-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 56px;
+  margin-top: 46px;
+}
+.sol-summary > .wu-section {
+  min-width: 0;
+}
+.sol-summary .wu-section + .wu-section {
+  margin-top: 0;
+}
+.sol-summary .fig {
+  margin: 0 0 22px;
+}
+.sol-work li .fig {
+  margin: 16px 0 8px;
+}
+.sol-close {
+  margin-top: 40px;
+}
+.sol-close .next {
+  margin-top: 40px;
+}
+@media (max-width: 900px) {
+  .sol-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+/* ---------- section on the mat ---------- */
+.bm {
+  margin-top: 72px;
+}
+.bm-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.bm-head h2 {
+  font-size: clamp(34px, 4.6vw, 52px);
+  color: var(--mat-ink);
+}
+.bm-lede {
+  max-width: 34em;
+  color: var(--mat-ink-soft);
+  font-size: 16px;
+}
+
+/* ---------- stage ---------- */
+.bm-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  /* a slightly darker cut of the mat, with its own registration marks */
+  background:
+    radial-gradient(120% 90% at 40% 45%, rgba(236, 230, 207, 0.05), transparent 70%),
+    rgba(10, 28, 22, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 207, 0.12), inset 0 20px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.bm-stage::before,
+.bm-stage::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 3;
+  border-color: rgba(236, 230, 207, 0.4);
+  border-style: solid;
+}
+.bm-stage::before {
+  top: 12px;
+  left: 12px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.bm-stage::after {
+  right: 12px;
+  bottom: 12px;
+  border-width: 0 1.5px 1.5px 0;
+}
+.bm-stage.is-open {
+  cursor: zoom-out;
+}
+
+.bm-cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bm-stage.is-instant .bm-cam,
+.bm-stage.is-instant .bm-board,
+.bm-stage.is-instant .bm-wires {
+  transition: none;
+}
+
+/* ---------- drawn layer: wires, context boards, radio ---------- */
+.bm-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  transition: opacity 0.45s ease;
+}
+.bm-wires.is-dim {
+  opacity: 0.22;
+}
+.bm-wire-shadow {
+  fill: none;
+  stroke: rgba(3, 14, 10, 0.55);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transform: translate(0, 6px);
+}
+.bm-canh,
+.bm-canl {
+  fill: none;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bm-canh {
+  stroke: #ece6cf;
+}
+.bm-canl {
+  stroke: #c9a45c;
+}
+.bm-stub rect {
+  fill: #efeadb;
+  stroke: #9e978a;
+  stroke-width: 1.5;
+}
+.bm-stub .bm-stub-in {
+  fill: #2b2a26;
+  stroke: none;
+}
+.bm-term path {
+  fill: none;
+  stroke: #ece6cf;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.bm-term text,
+.bm-key text {
+  fill: var(--mat-ink-soft);
+  font-family: var(--code);
+  font-size: 19px;
+}
+.bm-key path {
+  stroke-width: 5;
+}
+.bm-ctx rect {
+  fill: rgba(236, 230, 207, 0.03);
+  stroke: rgba(236, 230, 207, 0.34);
+  stroke-width: 2;
+  stroke-dasharray: 9 7;
+}
+.bm-ctx .bm-ctx-back {
+  fill: none;
+  stroke: rgba(236, 230, 207, 0.2);
+}
+.bm-ctx .bm-ctx-chip {
+  stroke-dasharray: none;
+  stroke: rgba(236, 230, 207, 0.24);
+}
+.bm-ctx text {
+  fill: rgba(236, 230, 207, 0.5);
+  font-family: var(--display);
+  font-size: 26px;
+}
+.bm-radio path {
+  fill: none;
+  stroke: rgba(236, 230, 207, 0.42);
+  stroke-width: 2.2;
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+}
+.bm-radio .bm-wave {
+  stroke-dasharray: none;
+  stroke: rgba(236, 230, 207, 0.32);
+}
+.bm-radio text {
+  fill: rgba(236, 230, 207, 0.55);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 26px;
+}
+
+/* ---------- boards ---------- */
+.bm-board {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.2s ease;
+}
+.bm-pcb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 14px rgba(2, 12, 8, 0.5)) drop-shadow(0 3px 3px rgba(2, 12, 8, 0.35));
+  transition: filter 0.2s ease;
+}
+.bm-pcb > svg {
+  width: 100%;
+  height: 100%;
+}
+.bm-stage:not(.is-open) .bm-board:hover {
+  transform: translateY(-4px);
+}
+.bm-stage:not(.is-open) .bm-board:hover .bm-pcb {
+  filter: drop-shadow(0 22px 18px rgba(2, 12, 8, 0.55)) drop-shadow(0 4px 4px rgba(2, 12, 8, 0.35));
+}
+.bm-board:focus-visible {
+  outline-offset: 8px;
+}
+.bm-board.is-dim {
+  opacity: 0.22;
+  filter: saturate(0.4);
+  pointer-events: none;
+}
+.bm-board.is-on {
+  cursor: zoom-out;
+}
+
+/* Hit area: at least 44px each way, without moving the drawing. */
+.bm-board::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* First visit: a slow ring around each clickable board. */
+.bm-board::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--highlight);
+  opacity: 0;
+  pointer-events: none;
+}
+.bm-stage.is-fresh .bm-board::after {
+  animation: bm-pulse 2.6s ease-out infinite;
+}
+.bm-board:nth-of-type(2)::after {
+  animation-delay: 0.35s;
+}
+.bm-board:nth-of-type(3)::after {
+  animation-delay: 0.7s;
+}
+.bm-board:nth-of-type(4)::after {
+  animation-delay: 1.05s;
+}
+@keyframes bm-pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- paper tags, taped down beside each board ---------- */
+.bm-tag {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: 190px;
+  padding: 10px 14px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  border-radius: 2px;
+  box-shadow: 0 10px 16px -10px rgba(0, 0, 0, 0.7), 0 1px 0 var(--paper-edge);
+  transform: rotate(var(--tilt, -2deg));
+  transition: opacity 0.3s ease;
+}
+/* the strip of tape */
+.bm-tag::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 54px;
+  height: 18px;
+  margin-left: -27px;
+  background: rgba(207, 224, 184, 0.78);
+  transform: rotate(3deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.bm-tag-name {
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100, 'opsz' 48;
+  font-size: 24px;
+  line-height: 1.05;
+}
+.bm-tag-role {
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.bm-board.tag-right .bm-tag {
+  left: calc(100% + 18px);
+  top: 54%;
+  --tilt: 2deg;
+}
+.bm-board.tag-left .bm-tag {
+  right: calc(100% + 34px);
+  top: 18%;
+  --tilt: -2.5deg;
+}
+.bm-board.tag-below .bm-tag {
+  top: calc(100% + 24px);
+  left: 14%;
+  --tilt: -1.5deg;
+}
+.bm-stage.is-open .bm-tag {
+  opacity: 0;
+}
+
+/* ---------- first-visit hint chip ---------- */
+.bm-hint {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  z-index: 4;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- panel ---------- */
+.bm-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: 440px;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: -30px 0 60px -30px rgba(0, 0, 0, 0.75), -1px 0 0 var(--paper-edge);
+  transform: translateX(104%);
+  visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.45s;
+}
+.bm-panel.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s, visibility 0s;
+}
+.bm-panel-in {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 30px 48px;
+}
+.bm-ph {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bm-ph h2 {
+  font-size: 52px;
+  font-weight: 420;
+  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  letter-spacing: -0.02em;
+}
+.bm-ph h2:focus,
+.bm-ph h2:focus-visible {
+  outline: none;
+}
+.bm-role {
+  margin-top: 4px;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+.bm-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--paper-edge);
+  background: #f3eedf;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bm-close:hover {
+  background: var(--leaf);
+}
+.bm-close:focus-visible,
+.bm-look button:focus-visible,
+.bm-items li:focus-visible {
+  outline-color: var(--fern);
+}
+/* One mono line of what's on the board, like a part's spec line. */
+.bm-spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--code);
+  font-size: 13px;
+}
+.bm-spec li {
+  padding: 2px 8px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px;
+  background: #f3eedf;
+  color: var(--ink-soft);
+}
+.bm-spec li.bm-spec-me {
+  border-color: transparent;
+  background: var(--highlight);
+  color: var(--ink);
+}
+.bm-blurb {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.bm-look {
+  display: inline-flex;
+  margin-top: 20px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #ece5d4;
+}
+.bm-look button {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.bm-look button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.bm-big {
+  margin: 18px -6px 6px;
+  padding: 22px 26px 26px;
+  border-radius: 6px;
+  background: var(--mat);
+  background-image:
+    linear-gradient(rgba(236, 230, 207, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 230, 207, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.bm-h3 {
+  margin: 26px 0 10px;
+  font-size: 22px;
+}
+.bm-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bm-items li {
+  position: relative;
+  margin: 0 -10px 4px;
+  padding: 9px 10px 9px 32px;
+  border-radius: 6px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: #34312b;
+  transition: background-color 0.15s;
+}
+.bm-items li::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 1.05em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #a8c795;
+}
+.bm-items li.has-parts {
+  cursor: default;
+}
+.bm-items li.has-parts:hover,
+.bm-items li.has-parts:focus {
+  background: #f3ecd2;
+}
+.bm-items li.has-parts:hover::before,
+.bm-items li.has-parts:focus::before {
+  background: #d9c34d;
+}
+.bm-lights {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bm-extra {
+  margin-top: 20px;
+}
+.bm-extra .fig,
+.bm-photos .fig {
+  margin: 0;
+}
+.bm-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bm-photos .ph {
+  aspect-ratio: 4 / 3;
+  padding: 10px;
+}
+.bm-photos .ph-what {
+  font-size: 15px;
+}
+.bm-photos .ph-how {
+  font-size: 13px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .bm {
+    margin-top: 52px;
+  }
+  .bm-stage::before,
+  .bm-stage::after {
+    display: none;
+  }
+  .bm-tag {
+    padding: 3px 6px 2px;
+    max-width: none;
+  }
+  .bm-tag::before {
+    width: 22px;
+    height: 8px;
+    top: -4px;
+    margin-left: -11px;
+  }
+  .bm-tag-name {
+    font-size: 13px;
+  }
+  .bm-tag-role {
+    display: none;
+  }
+  .bm-board.tag-right .bm-tag {
+    left: calc(100% + 6px);
+  }
+  .bm-board.tag-left .bm-tag {
+    right: calc(100% + 10px);
+  }
+  .bm-board.tag-below .bm-tag {
+    top: calc(100% + 6px);
+  }
+  .bm-board::after {
+    inset: -5px;
+  }
+  .bm-hint {
+    top: 6px;
+    right: 6px;
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+  .bm-panel {
+    top: 0;
+    width: 100%;
+    transform: translateY(104%);
+    box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, 0.75);
+  }
+  .bm-panel-in {
+    padding: 20px 18px 40px;
+  }
+  .bm-ph h2 {
+    font-size: 40px;
+  }
+  .bm-big {
+    padding: 14px 16px 18px;
+    margin: 16px 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-cam,
+  .bm-panel,
+  .bm-panel.is-open,
+  .bm-board,
+  .bm-wires {
+    transition: none;
+  }
+  .bm-stage.is-fresh .bm-board::after {
+    animation: none;
+    opacity: 0.7;
+    transform: none;
+  }
+}
+
+.sol-skills-h {
+  font-size: clamp(26px, 3vw, 32px);
+}
+
+/* ---------- skills, grouped ---------- */
+.sol-skills {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.sol-skill-row {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+.sol-skill-row dt {
+  font-family: var(--code);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sol-skill-row dd {
+  margin: 0;
+}
+.sol-skill-row .wu-tags {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .sol-skill-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- plain list of boards under the map ---------- */
+.bm-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 18px;
+  color: var(--mat-ink-soft);
+  font-size: 15px;
+}
+.bm-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bm-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 1px solid rgba(236, 230, 207, 0.3);
+  border-radius: 999px;
+  color: var(--mat-ink);
+  text-decoration: none;
+  font-family: var(--code);
+  font-size: 14px;
+}
+.bm-list a span {
+  font-family: var(--body);
+  color: var(--mat-ink-soft);
+}
+.bm-list a:hover {
+  background: rgba(236, 230, 207, 0.1);
+  border-color: var(--mat-ink-soft);
+}
+@media (pointer: coarse) {
+  .bm-look button {
+    min-height: 44px;
+  }
+}
